@@ -4,24 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 16th Birthday!</title>
+    <title>Happy 19th Birthday!</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 </head>
 
 <body class="on-landing">
     <!-- Landing Screen -->
     <div id="landing-screen">
         <div class="landing-content pixel-box">
-            <h1>Happy 16th Birthday!</h1>
-            <p class="subtitle">I made you a special cake...!!</p>
-            <button id="start-btn" class="pixel-button">START</button>
+            <h1>happy birthday</h1>
+            <p class="subtitle">got a soft spot for you...</p>
+            <button id="start-btn" class="pixel-button">begin</button>
+            <p class="tiny-hint">♪ playing: soft spot - keshi</p>
         </div>
     </div>
 
     <div id="game-container" style="display: none;">
-        <h1>Happy Birthday!</h1>
-        <p class="subtitle">Click a slice to cut it, drag it out, then click it to reveal your message!</p>
+        <h1>for you</h1>
+        <p class="subtitle">pull a slice. each one holds something i wanted to say.</p>
 
         <div id="cake-wrapper">
             <canvas id="cheesecake" width="700" height="700"></canvas>
@@ -35,20 +36,43 @@
         </div>
 
         <div id="counter">
-            <span id="revealed-count">0</span> / 16 slices revealed
+            <span id="revealed-count">0</span> / 19 slices revealed
+        </div>
+        
+        <div id="secret-hint">Psst... type something...</div>
+    </div>
+
+    <!-- Blow Out Minigame Overlay -->
+    <div id="blowout-overlay" class="hidden">
+        <h2>Blow Out Your Candles!</h2>
+        <p class="instruction">Click on each candle to blow it out and make your wish come true!</p>
+        <canvas id="blowout-canvas" width="400" height="400"></canvas>
+        <div id="blowout-counter"><span id="blowout-count">0</span> / 19 candles blown out</div>
+        <button id="blowout-btn" class="pixel-button hidden">Continue</button>
+    </div>
+
+    <!-- Secret Message Popup -->
+    <div id="secret-popup" class="hidden">
+        <div class="popup-inner pixel-box">
+            <h2>You found the secret! ✨</h2>
+            <p id="secret-text"></p>
+            <button id="secret-close" class="pixel-button">Thank you 💛</button>
         </div>
     </div>
 
-    <!-- Background Music -->
+    <!-- Background Music - keshi soft spot -->
     <div id="spotify-player">
-        <!-- Spotify Embed for Laufey - Let You Break My Heart Again -->
         <iframe style="border-radius:12px"
-            src="https://open.spotify.com/embed/track/6KBzft33aLJTLiTcAoJrKK?utm_source=generator&theme=0&autoplay=1"
+            src="https://open.spotify.com/embed/track/3r8RuvhbXHl51J6e4UYGPy?utm_source=generator&theme=0&autoplay=1"
             width="100%" height="80" frameBorder="0" allowfullscreen=""
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
 
     <script src="script.js"></script>
+    <script>
+        // Set secret message text
+        document.getElementById("secret-text").textContent = "Wait... you found me! 🌹 Here's my real wish for you: May every year bring you more joy than the last. May you always know how special you are. And may we always be friends, through every chapter. Happy Birthday. Truly. ~ Yours forever";
+    </script>
 </body>
 
 </html>
