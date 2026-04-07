@@ -258,6 +258,10 @@ function revealSlice(s) {
     revealedCount++;
     document.getElementById("revealed-count").textContent = revealedCount;
 
+    // Update XP bar
+    const xpPercent = (revealedCount / NUM_SLICES) * 100;
+    document.getElementById("xp-fill").style.width = `${xpPercent}%`;
+
     document.getElementById("popup-text").textContent = s.message;
     document.getElementById("message-popup").classList.remove("hidden");
 
@@ -342,6 +346,15 @@ function handleBlowoutClick(e) {
 
 function updateBlowoutCounter() {
     document.getElementById("blowout-count").textContent = candlesExtinguished;
+
+    // Update combo display
+    const comboDisplay = document.getElementById("combo-display");
+    if (comboDisplay) {
+        comboDisplay.textContent = `COMBO x${candlesExtinguished}`;
+        comboDisplay.style.animation = 'none';
+        comboDisplay.offsetHeight; // Trigger reflow
+        comboDisplay.style.animation = 'pulseCombo 0.5s ease';
+    }
 }
 
 function finishBlowout() {

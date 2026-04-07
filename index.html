@@ -4,25 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 19th Birthday!</title>
+    <title>this song reminds me of you</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body class="on-landing">
+    <!-- Vinyl Record Animation Overlay -->
+    <div id="vinyl-overlay">
+        <div class="vinyl-container">
+            <div class="vinyl-record">
+                <div class="vinyl-label">
+                    <span class="vinyl-text">keshi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element for autoplay -->
+    <audio id="bg-music" preload="auto" loop>
+        <source src="https://p.scdn.co/mp3-preview/placeholder" type="audio/mpeg">
+    </audio>
+
     <!-- Landing Screen -->
     <div id="landing-screen">
-        <div class="landing-content pixel-box">
-            <h1>happy birthday</h1>
-            <p class="subtitle">got a soft spot for you...</p>
-            <button id="start-btn" class="pixel-button">begin</button>
-            <p class="tiny-hint">♪ playing: soft spot - keshi</p>
+        <div class="vinyl-glow"></div>
+        <div class="landing-content">
+            <div class="song-badge">
+                <span class="now-playing">▶ NOW PLAYING</span>
+            </div>
+            <h1 class="song-title">soft spot</h1>
+            <p class="artist-name">keshi</p>
+            <div class="vinyl-divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">♪</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="subtitle">this song reminds me of you</p>
+            <button id="start-btn" class="pixel-button">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">press start</span>
+            </button>
         </div>
     </div>
 
     <div id="game-container" style="display: none;">
-        <h1>for you</h1>
-        <p class="subtitle">pull a slice. each one holds something i wanted to say.</p>
+        <div class="game-header">
+            <div class="level-badge">LVL 19</div>
+            <h1>the cheesecake quest</h1>
+            <div class="hp-bar">
+                <span class="hp-label">♥ HP</span>
+                <div class="hp-fill"><div class="hp-inner"></div></div>
+            </div>
+        </div>
+        <p class="subtitle mission-text">MISSION: Pull 19 slices to unlock birthday messages</p>
 
         <div id="cake-wrapper">
             <canvas id="cheesecake" width="700" height="700"></canvas>
@@ -30,33 +65,60 @@
 
         <div id="message-popup" class="hidden">
             <div class="popup-inner pixel-box">
+                <div class="message-badge">MESSAGE UNLOCKED</div>
                 <p id="popup-text"></p>
-                <button id="popup-close" class="pixel-button">Yay!</button>
+                <button id="popup-close" class="pixel-button">
+                    <span class="btn-icon">✓</span>
+                    <span class="btn-text">collect</span>
+                </button>
             </div>
         </div>
 
-        <div id="counter">
-            <span id="revealed-count">0</span> / 19 slices revealed
+        <div id="counter" class="game-counter">
+            <div class="counter-box">
+                <span class="counter-label">SLICES</span>
+                <span class="counter-value"><span id="revealed-count">0</span><span class="counter-total">/19</span></span>
+            </div>
+            <div class="xp-bar">
+                <div class="xp-fill" id="xp-fill"></div>
+            </div>
         </div>
-        
-        <div id="secret-hint">Psst... type something...</div>
+
+        <div id="secret-hint" class="game-hint">Psst... try typing "soft spot"...</div>
     </div>
 
     <!-- Blow Out Minigame Overlay -->
     <div id="blowout-overlay" class="hidden">
-        <h2>Blow Out Your Candles!</h2>
-        <p class="instruction">Click on each candle to blow it out and make your wish come true!</p>
+        <div class="minigame-header">
+            <span class="boss-badge">BOSS LEVEL</span>
+            <h2>BLOW OUT THE CANDLES!</h2>
+        </div>
+        <p class="instruction">Click each candle to extinguish. Make your wish count!</p>
         <canvas id="blowout-canvas" width="400" height="400"></canvas>
-        <div id="blowout-counter"><span id="blowout-count">0</span> / 19 candles blown out</div>
-        <button id="blowout-btn" class="pixel-button hidden">Continue</button>
+        <div id="blowout-counter" class="game-counter-small">
+            <span id="blowout-count">0</span> / 19 candles
+        </div>
+        <div class="combo-display" id="combo-display">COMBO x0</div>
+        <button id="blowout-btn" class="pixel-button hidden">
+            <span class="btn-icon">★</span>
+            <span class="btn-text">claim reward</span>
+        </button>
     </div>
 
     <!-- Secret Message Popup -->
     <div id="secret-popup" class="hidden">
-        <div class="popup-inner pixel-box">
-            <h2>You found the secret! ✨</h2>
+        <div class="popup-inner pixel-box secret-box">
+            <div class="rare-badge">✦ SECRET UNLOCKED ✦</div>
+            <h2>You found the soft spot!</h2>
             <p id="secret-text"></p>
-            <button id="secret-close" class="pixel-button">Thank you 💛</button>
+            <div class="hearts-row">
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+            </div>
+            <button id="secret-close" class="pixel-button gold-button">
+                <span class="btn-text">thank you</span>
+            </button>
         </div>
     </div>
 
@@ -71,7 +133,15 @@
     <script src="script.js"></script>
     <script>
         // Set secret message text
-        document.getElementById("secret-text").textContent = "Wait... you found me! 🌹 Here's my real wish for you: May every year bring you more joy than the last. May you always know how special you are. And may we always be friends, through every chapter. Happy Birthday. Truly. ~ Yours forever";
+        document.getElementById("secret-text").textContent = "Wait... you found me. 🌹 I wasn't going to say this in the others, but here we are. You've got my soft spot. You always have. Through every season, every late night, every quiet moment in between. I'm really glad you exist. ~ yours";
+
+        // Attempt autoplay (browsers may block, that's okay)
+        window.addEventListener('load', () => {
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(() => {
+                // Autoplay blocked, will play on user interaction
+            });
+        });
     </script>
 </body>
 
